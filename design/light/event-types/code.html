@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "secondary": "#a900a9",
+                    "primary": "#006970",
+                    "surface-container-high": "#e7e8e9",
+                    "on-surface": "#191c1d",
+                    "on-tertiary-fixed": "#23005b",
+                    "surface-container": "#edeeef",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f3f4f5",
+                    "on-tertiary": "#ffffff",
+                    "background": "#f8f9fa",
+                    "surface-variant": "#e1e3e4",
+                    "tertiary": "#7212ff",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#3b494b",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary-container": "#fe00fe",
+                    "on-tertiary-fixed-variant": "#5700c9",
+                    "outline-variant": "#b9cacb",
+                    "on-primary-fixed-variant": "#004f54",
+                    "on-secondary-fixed": "#380038",
+                    "surface-dim": "#d9dadb",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#d1bcff",
+                    "secondary-fixed-dim": "#ffabf3",
+                    "surface-tint": "#006970",
+                    "on-tertiary-container": "#7213ff",
+                    "inverse-surface": "#2e3132",
+                    "surface": "#f8f9fa",
+                    "secondary-fixed": "#ffd7f5",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed": "#7df4ff",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#002022",
+                    "on-background": "#191c1d",
+                    "primary-fixed-dim": "#00dbe9",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#00dbe9",
+                    "tertiary-container": "#e1d2ff",
+                    "on-secondary-fixed-variant": "#810081",
+                    "tertiary-fixed": "#e9ddff",
+                    "outline": "#6a7a7b",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary-container": "#006970",
+                    "primary-container": "#00f0ff",
+                    "on-secondary-container": "#500050"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Space Grotesk"],
+                    "label": ["Space Grotesk"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .neon-gradient {
+            background: linear-gradient(135deg, #006970 0%, #00f0ff 100%);
+        }
+        .ghost-border {
+            outline: 1px solid rgba(185, 202, 203, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container/30">
+<!-- SideNavBar Integration -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-zinc-50/90 backdrop-blur-md border-r border-zinc-200/20 flex flex-col py-6 px-4 gap-4 z-40">
+<div class="flex items-center gap-3 px-2 mb-6">
+<div class="w-8 h-8 rounded-lg neon-gradient flex items-center justify-center text-white shadow-lg">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-purple-600 tracking-tight">Neon Horizon</h1>
+<p class="font-['Space_Grotesk'] uppercase tracking-[0.1em] text-[10px] font-bold text-zinc-400">Precision Scheduling</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<!-- Active Tab: Protocols (nearest match to Event Types) -->
+<a class="flex items-center gap-3 px-3 py-2.5 text-zinc-400 hover:text-zinc-600 transition-transform duration-200 hover:translate-x-1 font-['Space_Grotesk'] uppercase tracking-[0.1em] text-xs font-bold" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span>Timeline</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-zinc-400 hover:text-zinc-600 transition-transform duration-200 hover:translate-x-1 font-['Space_Grotesk'] uppercase tracking-[0.1em] text-xs font-bold" href="#">
+<span class="material-symbols-outlined">rocket_launch</span>
+<span>Fleet</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-zinc-400 hover:text-zinc-600 transition-transform duration-200 hover:translate-x-1 font-['Space_Grotesk'] uppercase tracking-[0.1em] text-xs font-bold" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-cyan-600 bg-white shadow-sm border-l-4 border-cyan-500 transition-transform duration-200 hover:translate-x-1 font-['Space_Grotesk'] uppercase tracking-[0.1em] text-xs font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<span>Protocols</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-zinc-400 hover:text-zinc-600 transition-transform duration-200 hover:translate-x-1 font-['Space_Grotesk'] uppercase tracking-[0.1em] text-xs font-bold" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Archive</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-zinc-200/20 pt-4 flex flex-col gap-1">
+<button class="w-full mb-4 neon-gradient text-white font-bold py-3 rounded text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Sequence
+            </button>
+<a class="flex items-center gap-3 px-3 py-2 text-zinc-400 hover:text-zinc-600 font-['Space_Grotesk'] uppercase tracking-[0.1em] text-xs font-bold" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-zinc-400 hover:text-zinc-600 font-['Space_Grotesk'] uppercase tracking-[0.1em] text-xs font-bold" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span>Diagnostics</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen p-8 bg-surface">
+<!-- Header Section -->
+<header class="flex justify-between items-end mb-12">
+<div class="border-l-2 border-primary pl-6">
+<span class="label-md uppercase tracking-[0.2em] text-[10px] font-bold text-primary mb-1 block">System Overview</span>
+<h2 class="text-4xl font-bold tracking-tight text-on-surface font-headline uppercase">Event Protocols</h2>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container-low px-4 py-2 flex items-center gap-3 rounded shadow-[0_4px_12px_rgba(0,0,0,0.02)]">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Sync Active</span>
+</div>
+</div>
+</header>
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Column: Templates -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="label-md uppercase tracking-widest font-bold text-zinc-500 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">schema</span>
+                        Active Event Templates
+                    </h3>
+<div class="w-12 h-[1px] bg-outline-variant/30"></div>
+</div>
+<!-- Template Grid -->
+<div class="grid md:grid-cols-2 gap-6">
+<!-- Template 1 -->
+<div class="glass-panel p-6 rounded relative group hover:translate-y-[-4px] transition-all duration-300 shadow-[0_12px_40px_rgba(25,28,29,0.04)] border border-white/50">
+<div class="absolute top-0 right-0 p-3">
+<div class="w-1 h-1 bg-tertiary"></div>
+</div>
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-primary-fixed/20 rounded text-primary">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<span class="text-[10px] font-bold tracking-tighter bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-1 rounded">30 MIN</span>
+</div>
+<h4 class="text-xl font-bold mb-2">30 min discussion</h4>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">Brief synchronization session for mission parameters and rapid technical alignment.</p>
+<div class="flex items-center justify-between pt-6 border-t border-outline-variant/10">
+<span class="text-[10px] font-black uppercase text-zinc-400">ID: PROTO-030</span>
+<button class="text-primary font-bold text-xs flex items-center gap-1 group-hover:gap-2 transition-all">
+                                VIEW LINK <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Template 2 -->
+<div class="glass-panel p-6 rounded relative group hover:translate-y-[-4px] transition-all duration-300 shadow-[0_12px_40px_rgba(25,28,29,0.04)] border border-white/50">
+<div class="absolute top-0 right-0 p-3">
+<div class="w-1 h-1 bg-tertiary"></div>
+</div>
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-tertiary-container/30 rounded text-tertiary">
+<span class="material-symbols-outlined">science</span>
+</div>
+<span class="text-[10px] font-bold tracking-tighter bg-primary-fixed text-on-primary-fixed-variant px-2 py-1 rounded">EXPERIMENTAL</span>
+</div>
+<h4 class="text-xl font-bold mb-2">iuoyiaus</h4>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">User-defined experimental sequence. Parameters optimized for high-velocity data ingestion.</p>
+<div class="flex items-center justify-between pt-6 border-t border-outline-variant/10">
+<span class="text-[10px] font-black uppercase text-zinc-400">ID: HEX-772</span>
+<button class="text-primary font-bold text-xs flex items-center gap-1 group-hover:gap-2 transition-all">
+                                VIEW LINK <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Template 3: Add New Placeholder -->
+<div class="border-2 border-dashed border-outline-variant/30 p-6 rounded flex flex-col items-center justify-center text-zinc-400 hover:border-primary/50 hover:text-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-4xl mb-2 group-hover:scale-110 transition-transform">add_circle</span>
+<span class="text-xs font-bold uppercase tracking-widest">Create Protocol</span>
+</div>
+</div>
+<!-- Form Section -->
+<div class="mt-12">
+<div class="flex items-center gap-4 mb-8">
+<h3 class="label-md uppercase tracking-widest font-bold text-zinc-500">Initialize Event</h3>
+<div class="flex-1 h-[1px] bg-outline-variant/30"></div>
+</div>
+<div class="glass-panel p-8 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.04)] border border-white">
+<form class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-6">
+<div>
+<label class="block text-[10px] font-black uppercase tracking-tighter text-primary mb-2">Protocol Name</label>
+<input class="w-full bg-transparent border-b-2 border-outline-variant/30 focus:border-primary focus:ring-0 transition-all text-lg font-medium px-0 pb-2" placeholder="e.g. System Audit" type="text"/>
+</div>
+<div>
+<label class="block text-[10px] font-black uppercase tracking-tighter text-primary mb-2">Duration (Minutes)</label>
+<div class="flex gap-4">
+<button class="px-4 py-2 bg-surface-container text-xs font-bold rounded" type="button">15</button>
+<button class="px-4 py-2 bg-primary text-on-primary text-xs font-bold rounded" type="button">30</button>
+<button class="px-4 py-2 bg-surface-container text-xs font-bold rounded" type="button">60</button>
+<button class="px-4 py-2 bg-surface-container text-xs font-bold rounded" type="button">Custom</button>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block text-[10px] font-black uppercase tracking-tighter text-primary mb-2">Routing Protocol</label>
+<select class="w-full bg-transparent border-b-2 border-outline-variant/30 focus:border-primary focus:ring-0 transition-all text-sm font-medium px-0 pb-2 appearance-none">
+<option>Round Robin Distribution</option>
+<option>Priority Queue</option>
+<option>Manual Assignment</option>
+</select>
+</div>
+<div class="pt-4">
+<button class="neon-gradient text-white w-full py-4 rounded font-bold uppercase tracking-widest text-sm shadow-xl shadow-primary/20 flex items-center justify-center gap-3">
+                                        Deploy Protocol
+                                        <span class="material-symbols-outlined">bolt</span>
+</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Availability Summary Card -->
+<div class="bg-zinc-900 text-white p-8 rounded-xl relative overflow-hidden">
+<!-- Background Accent -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/20 blur-[60px] rounded-full -mr-16 -mt-16"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-fixed">event_available</span>
+</div>
+<h3 class="text-lg font-bold">Availability Summary</h3>
+</div>
+<div class="space-y-4 mb-10">
+<div class="flex justify-between items-center py-3 border-b border-white/5">
+<span class="text-xs uppercase tracking-widest font-bold text-zinc-500">Active Window</span>
+<span class="text-sm font-mono text-primary-fixed">MON—FRI</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-white/5">
+<span class="text-xs uppercase tracking-widest font-bold text-zinc-500">Time Range</span>
+<span class="text-sm font-mono">09:00—18:00</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-white/5">
+<span class="text-xs uppercase tracking-widest font-bold text-zinc-500">Timezone</span>
+<span class="text-sm font-mono">UTC+02:00</span>
+</div>
+</div>
+<button class="w-full bg-white text-black py-4 rounded font-bold uppercase tracking-widest text-[10px] hover:bg-primary-fixed transition-colors">
+                            Edit Availability
+                        </button>
+</div>
+</div>
+<!-- Secondary Info Card -->
+<div class="glass-panel p-6 rounded border border-white/50">
+<h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-primary mb-6">Network Nodes</h4>
+<div class="flex items-center gap-4 mb-4">
+<img class="w-10 h-10 rounded-full object-cover border-2 border-primary-fixed" data-alt="professional portrait of female software engineer in minimalist laboratory environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACG6irdILGidBL7BWNXE4lNuN7yB8U7MNlPVj-jMPn0dFVALHL5AbY6xmZFpIcKWRi_J-MJ4zXmtzjVNYDId6xgO4Ywadc3rJ5HfofRkKeSmOMzt878QF0TQeHyfn6-sHeMRydzPJ6fpJf-BwrOvrmpjmDOU6z2NpnCQWTGlNDWNQXkstV7LtHQa9tRpCwzUcld8gnpqyEhxwnmsKuvPpag810l-ucVzzBp8VAW7_mydSGxktx0a0doG6mUki7jw304-caDE3ABXR_"/>
+<div class="flex-1">
+<p class="text-xs font-bold">Dr. Elena Vance</p>
+<p class="text-[10px] text-zinc-400">Lead Architect</p>
+</div>
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(0,105,112,0.6)]"></div>
+</div>
+<div class="flex items-center gap-4 mb-4 opacity-50">
+<img class="w-10 h-10 rounded-full object-cover border-2 border-zinc-200" data-alt="professional headshot of data scientist with high-tech glasses in sterile studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBb4yqK42aj5ZKr3kXXragjx83QhBY-eONJ6GyPLoZoL1mjCl6jBNXmQ56bj7mGLBCcxZmbuUCsYooNqFvhOrDKa5ArYsWL0wC3Px_dyOnjyacI7drbbiQS1vAn71Vh9fc1XQn1hvoMBBXmOSDzOtbUBbIp47ak6o48tpKXRuUgQZKBIBmysqYU7KEqqLGDKK2uqNQvDmkS-V_yhDmSuKenTaz5fI9L6YFl2Is64IyHg4SUTsFd5FK7xF415pkImikodoY-ZcwNRIO9"/>
+<div class="flex-1">
+<p class="text-xs font-bold">Marcus Thorne</p>
+<p class="text-[10px] text-zinc-400">Systems Analyst</p>
+</div>
+<div class="w-2 h-2 rounded-full bg-zinc-300"></div>
+</div>
+</div>
+<!-- Protocol Image/Visual -->
+<div class="h-48 rounded overflow-hidden relative group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="abstract architectural rendering of high-tech laboratory with glowing blue lights and glass surfaces" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7zYpTFMg3hXP2jzay-lRWQXtEKB3rMAmS9wKyInzESjepT6BuISMqZC3WxLf04a7fwFTNqbhOkIMlJCd9zoc7-y-sijeHVFCc8d-k1GzNIv-n_yyNPNhimH0t6p8eE33COzVmOu-8QUaHh9ad846vZm6CNElwHTbGSgUfUomJ7MOppFtSn3DI4EAag0h6nwBOf0zYiCeddHhxLUi6_sP2A9fZ0CaHLKATeW0fGSaDwp0dTHRZNLTA4KlmUl7QWc9afr_NQUUSl3m3"/>
+<div class="absolute inset-0 bg-gradient-to-t from-zinc-950 to-transparent flex items-end p-4">
+<div>
+<p class="text-white text-[10px] font-bold uppercase tracking-widest mb-1">Architecture v4.2</p>
+<p class="text-primary-fixed text-[8px] font-mono">ENCRYPTED END-TO-END</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB Suppression: Not rendered as per task intent (Settings/Details focused) -->
+</body></html>
