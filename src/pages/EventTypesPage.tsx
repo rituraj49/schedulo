@@ -22,7 +22,6 @@ import {
 import ApiErrorAlert from '../components/ApiErrorAlert'
 import AvailabilityEditor from '../components/AvailabilityEditor'
 import AvailabilitySummary from '../components/AvailabilitySummary'
-import ContentCopyIcon from '@mui/icons-material/ContentCopy'
 import AddCircleOutlineRoundedIcon from '@mui/icons-material/AddCircleOutlineRounded'
 import BoltIcon from '@mui/icons-material/Bolt'
 import AccessTimeOutlinedIcon from '@mui/icons-material/AccessTimeOutlined'

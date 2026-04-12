@@ -2,12 +2,10 @@ import AddIcon from '@mui/icons-material/Add'
 import BoltIcon from '@mui/icons-material/Bolt'
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
 import {
-  Alert,
   Box,
   Button,
   CircularProgress,
   IconButton,
-  Snackbar,
   Stack,
   Switch,
   TextField,
@@ -19,11 +17,9 @@ import type { DayOfWeek } from '../api/availabilities'
 import ApiErrorAlert from './ApiErrorAlert'
 import {
   fetchAvailabilitiesThunk,
-  resetSaveStatus,
   updateAvailabilitiesThunk,
 } from '../store/availabilitySlice'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
-import { data } from 'react-router-dom'
 
 const DAYS: DayOfWeek[] = [
   'MONDAY',
@@ -192,7 +188,7 @@ const AvailabilityEditor = forwardRef<AvailabilityEditorHandle, Props>(function 
     dispatch(updateAvailabilitiesThunk(payload))
   }
 
-  const handleSnackbarClose = () => dispatch(resetSaveStatus())
+  // const handleSnackbarClose = () => dispatch(resetSaveStatus())
 
   if (status === 'loading' && items.length === 0) {
     return (

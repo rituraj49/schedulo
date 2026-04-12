@@ -3,7 +3,6 @@ import {
   Avatar,
   Box,
   Container,
-  Divider,
   IconButton,
   List,
   ListItemButton,
@@ -21,7 +20,6 @@ import { useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { logout } from '../store/authSlice'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
-import { theme } from '../theme/theme'
 
 export default function DashboardPage() {
   const dispatch = useAppDispatch()

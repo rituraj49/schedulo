@@ -45,25 +45,25 @@ const DAY_LABEL: Record<DayOfWeek, string> = {
 //   SUNDAY: 'SUN',
 // }
 
-const DAY_ORDER: Record<DayOfWeek, number> = {
-  MONDAY: 0,
-  TUESDAY: 1,
-  WEDNESDAY: 2,
-  THURSDAY: 3,
-  FRIDAY: 4,
-  SATURDAY: 5,
-  SUNDAY: 6,
-}
+// const DAY_ORDER: Record<DayOfWeek, number> = {
+//   MONDAY: 0,
+//   TUESDAY: 1,
+//   WEDNESDAY: 2,
+//   THURSDAY: 3,
+//   FRIDAY: 4,
+//   SATURDAY: 5,
+//   SUNDAY: 6,
+// }
 
-const ABBREV: Record<DayOfWeek, string> = {
-  MONDAY: 'MON',
-  TUESDAY: 'TUE',
-  WEDNESDAY: 'WED',
-  THURSDAY: 'THU',
-  FRIDAY: 'FRI',
-  SATURDAY: 'SAT',
-  SUNDAY: 'SUN',
-}
+// const ABBREV: Record<DayOfWeek, string> = {
+//   MONDAY: 'MON',
+//   TUESDAY: 'TUE',
+//   WEDNESDAY: 'WED',
+//   THURSDAY: 'THU',
+//   FRIDAY: 'FRI',
+//   SATURDAY: 'SAT',
+//   SUNDAY: 'SUN',
+// }
 
 interface Props {
   onEdit?: () => void

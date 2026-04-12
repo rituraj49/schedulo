@@ -1,4 +1,3 @@
-import type { MouseEvent } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
