@@ -5,7 +5,7 @@ import { extractApiError } from '../api/apiError'
 
 interface AvailabilityState {
   items: Availability[]
-  status: 'idle' | 'loading' | 'failed'
+  status: 'idle' | 'loading' | 'success' | 'failed'
   saveStatus: 'idle' | 'loading' | 'success' | 'failed'
   error: string | null
 }
@@ -24,6 +24,7 @@ export const fetchAvailabilitiesThunk = createAsyncThunk(
       const { data } = await api.fetchAvailabilities()
       return data.data
     } catch (err: unknown) {
+      console.error("error while fetching avilabilities: ", err)
       return rejectWithValue(extractApiError(err, 'Failed to load availability'))
     }
   }
@@ -34,6 +35,7 @@ export const updateAvailabilitiesThunk = createAsyncThunk(
   async (payload: AvailabilityRequestDto[], { rejectWithValue }) => {
     try {
       const { data } = await api.updateAvailabilities(payload)
+      console.log("data fetched availanbiligf: ", data)
       return data.data
     } catch (err: unknown) {
       return rejectWithValue(extractApiError(err, 'Failed to save availability'))
@@ -56,10 +58,11 @@ const availabilitySlice = createSlice({
         state.error = null
       })
       .addCase(fetchAvailabilitiesThunk.fulfilled, (state, { payload }) => {
-        state.status = 'idle'
+        state.status = 'success'
         state.items = payload ?? []
       })
       .addCase(fetchAvailabilitiesThunk.rejected, (state, { payload }) => {
+        console.log('setting status failed: ', payload)
         state.status = 'failed'
         state.error = payload as string
       })

@@ -40,7 +40,7 @@ export default function DashboardPage() {
   ]
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: 'background.default', border: '2px solid red' }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: 'background.default' }}>
       <AppBar
         position="sticky"
         elevation={0}

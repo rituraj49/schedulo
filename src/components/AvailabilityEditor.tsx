@@ -108,6 +108,7 @@ const AvailabilityEditor = forwardRef<AvailabilityEditorHandle, Props>(function 
 
   useEffect(() => {
     if (status === 'idle' && items.length === 0) {
+      console.log('use eff: ', status, items.length)
       dispatch(fetchAvailabilitiesThunk())
     }
   }, [dispatch, status, items.length])
@@ -190,14 +191,6 @@ const AvailabilityEditor = forwardRef<AvailabilityEditorHandle, Props>(function 
 
   // const handleSnackbarClose = () => dispatch(resetSaveStatus())
 
-  if (status === 'loading' && items.length === 0) {
-    return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 8 }}>
-        <CircularProgress />
-      </Box>
-    )
-  }
-
   const focusSlotBg = 'rgba(0,105,112,0.08)'
 
   const setWeekendEnabled = (enabled: boolean) => {
@@ -221,6 +214,14 @@ const AvailabilityEditor = forwardRef<AvailabilityEditorHandle, Props>(function 
   useImperativeHandle(ref, () => ({
     setWeekendEnabled,
   }))
+
+  if (status === 'loading' && items.length === 0) {
+    return (
+      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 8 }}>
+        <CircularProgress />
+      </Box>
+    )
+  }
 
   return (
     <Box>
