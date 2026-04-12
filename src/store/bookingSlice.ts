@@ -3,6 +3,7 @@ import { extractApiError } from '../api/apiError'
 import {
   createBooking,
   fetchBookingByReference,
+  fetchBookingsForHost,
   type Booking,
   type BookingRequestDto,
 } from '../api/booking'
@@ -18,6 +19,9 @@ interface BookingState {
   bookingDetailsStatus: 'idle' | 'loading' | 'success' | 'failed'
   bookingDetailsError: string | null
   bookingDetails: Booking | null
+  hostBookings: Booking[]
+  hostBookingsStatus: 'idle' | 'loading' | 'failed'
+  hostBookingsError: string | null
 }
 
 const initialState: BookingState = {
@@ -30,6 +34,9 @@ const initialState: BookingState = {
   bookingDetailsStatus: 'idle',
   bookingDetailsError: null,
   bookingDetails: null,
+  hostBookings: [],
+  hostBookingsStatus: 'idle',
+  hostBookingsError: null,
 }
 
 export const fetchSlotsThunk = createAsyncThunk(
@@ -70,6 +77,18 @@ export const fetchBookingByReferenceThunk = createAsyncThunk(
       return data.data
     } catch (err: unknown) {
       return rejectWithValue(extractApiError(err, 'Failed to load booking details'))
+    }
+  },
+)
+
+export const fetchBookingsForHostThunk = createAsyncThunk(
+  'booking/fetchHostBookings',
+  async (_, { rejectWithValue }) => {
+    try {
+      const { data } = await fetchBookingsForHost()
+      return data.data
+    } catch (err: unknown) {
+      return rejectWithValue(extractApiError(err, 'Failed to load host bookings'))
     }
   },
 )
@@ -129,6 +148,18 @@ const bookingSlice = createSlice({
       .addCase(fetchBookingByReferenceThunk.rejected, (state, { payload }) => {
         state.bookingDetailsStatus = 'failed'
         state.bookingDetailsError = payload as string
+      })
+      .addCase(fetchBookingsForHostThunk.pending, (state) => {
+        state.hostBookingsStatus = 'loading'
+        state.hostBookingsError = null
+      })
+      .addCase(fetchBookingsForHostThunk.fulfilled, (state, { payload }) => {
+        state.hostBookingsStatus = 'idle'
+        state.hostBookings = payload ?? []
+      })
+      .addCase(fetchBookingsForHostThunk.rejected, (state, { payload }) => {
+        state.hostBookingsStatus = 'failed'
+        state.hostBookingsError = payload as string
       })
   },
 })

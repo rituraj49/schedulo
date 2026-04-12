@@ -29,7 +29,10 @@ export interface BookingRequestDto {
 }
 
 export const createBooking = (request: BookingRequestDto, username: string, eventSlug: string) =>
-  axiosClient.post<{ data: Booking }>(`/api/booking/${username}/${eventSlug}`, request);
+  axiosClient.post<{ data: Booking }>(`/api/bookings/${username}/${eventSlug}`, request);
 
 export const fetchBookingByReference = (id: string) =>
-  axiosClient.get<{ data: Booking }>(`/api/booking/${id}`)
+  axiosClient.get<{ data: Booking }>(`/api/bookings/${id}`)
+
+export const fetchBookingsForHost = () =>
+  axiosClient.get<{ data: Booking[] }>(`/api/bookings/host`)

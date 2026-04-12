@@ -9,6 +9,7 @@ import SignUpPage from './pages/SignUpPage'
 import EventTypesPage from './pages/EventTypesPage'
 import BookingPage from './pages/BookingPage'
 import BookingConfirmationPage from './pages/BookingConfirmationPage'
+import HostBookingsPage from './pages/HostBookingsPage'
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
             <Route path="/dashboard" element={<DashboardHome />} />
             <Route path="/dashboard/availability" element={<AvailabilityPage />} />
             <Route path="/dashboard/event-types" element={<EventTypesPage />} />
+            <Route path="/dashboard/bookings" element={<HostBookingsPage />} />
           </Route>
         </Route>
 

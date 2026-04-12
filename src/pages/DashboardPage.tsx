@@ -16,6 +16,7 @@ import {
 } from '@mui/material'
 import EventIcon from '@mui/icons-material/Event'
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth'
+import BookOnlineIcon from '@mui/icons-material/BookOnline'
 import { useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { logout } from '../store/authSlice'
@@ -37,12 +38,13 @@ export default function DashboardPage() {
   const navItems = [
     { label: 'Event Types', path: '/dashboard/event-types', icon: <EventIcon /> },
     { label: 'Availability', path: '/dashboard/availability', icon: <CalendarMonthIcon /> },
+    { label: 'Bookings', path: '/dashboard/bookings', icon: <BookOnlineIcon /> },
   ]
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: 'background.default', border: '2px solid red' }}>
       <AppBar
-        position="fixed"
+        position="sticky"
         elevation={0}
         sx={{
           zIndex: (theme) => theme.zIndex.drawer + 1,
@@ -78,7 +80,7 @@ export default function DashboardPage() {
           </Menu>
         </Toolbar>
       </AppBar>
-      <Toolbar />
+      {/* <Toolbar /> */}
       <Box sx={{ display: 'flex', backgroundColor: 'background.default', height: '100%' }}>
         <Box
           component="nav"
@@ -90,9 +92,9 @@ export default function DashboardPage() {
             backgroundColor: 'background.default',
             // px: 2,
             pt: 3,
-            // height: 'calc(100vh - 64px)',
+            height: 'calc(100vh - 64px)',
             // pt: "64px",
-            position: 'fixed',
+            position: 'sticky',
             // height: '100vh',
             // overflowY: 'auto',
           }}
