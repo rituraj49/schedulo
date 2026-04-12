@@ -45,7 +45,6 @@ export default function LoginPage() {
         onSubmit={handleSubmit}
         sx={{ mt: 8, display: 'flex', flexDirection: 'column', gap: 2 }}
       >
-        <Button onClick={() => console.log({ token, user })}>tokenUser</Button>
         <Typography variant="h5" sx={{ fontWeight: 600, textAlign: "center" }}>
           Welcome back
         </Typography>

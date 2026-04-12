@@ -20,6 +20,7 @@ import { useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { logout } from '../store/authSlice'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
+import { theme } from '../theme/theme'
 
 export default function DashboardPage() {
   const dispatch = useAppDispatch()
@@ -78,58 +79,75 @@ export default function DashboardPage() {
         </Toolbar>
       </AppBar>
       <Toolbar />
-      <Box sx={{ display: 'flex', flex: 1, backgroundColor: 'background.default' }}>
+      <Box sx={{ display: 'flex', backgroundColor: 'background.default', height: '100%' }}>
         <Box
           component="nav"
           sx={{
-            width: 260,
+            width: 240,
+            // height: '100vh',
             borderRight: '1px solid',
             borderColor: 'divider',
             backgroundColor: 'background.default',
-            px: 2,
+            // px: 2,
             pt: 3,
+            // height: 'calc(100vh - 64px)',
+            // pt: "64px",
+            position: 'fixed',
+            // height: '100vh',
+            // overflowY: 'auto',
           }}
         >
-          <Typography variant="subtitle2" sx={{ letterSpacing: 1.2, mb: 2 }}>
+          {/* <Typography variant="subtitle2" sx={{ letterSpacing: 1.2, mb: 2 }}>
             Navigation
-          </Typography>
-          <Divider sx={{ mb: 2 }} />
-          <List>
+          </Typography> */}
+          {/* <Divider sx={{ mb: 2, backgroundColor: 'black' }} /> */}
+          <List sx={{ py: 0 }}>
             {navItems.map((item) => (
-            <ListItemButton
-              key={item.path}
-              selected={location.pathname === item.path}
-              onClick={() => {
-                if (location.pathname === item.path) {
-                  return
-                }
-                navigate(item.path)
-              }}
-              sx={{
-                borderLeft: location.pathname === item.path ? '3px solid' : '3px solid transparent',
-                borderColor: location.pathname === item.path ? 'primary.main' : 'transparent',
-                pl: 2,
-              }}
-            >
-              <ListItemIcon
+              <ListItemButton
+                key={item.path}
+                selected={location.pathname === item.path}
+                onClick={() => {
+                  if (location.pathname === item.path) {
+                    return
+                  }
+                  navigate(item.path)
+                }}
                 sx={{
-                  color: location.pathname === item.path ? 'primary.main' : 'text.primary',
+                  borderLeft: location.pathname === item.path ? '3px solid' : '3px solid transparent',
+                  borderColor: location.pathname === item.path ? 'primary.main' : 'transparent',
+                  pl: 2,
                 }}
               >
-                {item.icon}
-              </ListItemIcon>
-              <ListItemText
-                primary={item.label}
-                primaryTypographyProps={{
-                  color: location.pathname === item.path ? 'primary.main' : 'text.primary',
-                }}
-              />
-            </ListItemButton>
+                <ListItemIcon
+                  sx={{
+                    color: location.pathname === item.path ? 'primary.main' : 'text.primary',
+                  }}
+                >
+                  {item.icon}
+                </ListItemIcon>
+                <ListItemText
+                  primary={item.label}
+                  slotProps={{
+                    primary: {
+                      color: location.pathname === item.path ? 'primary.main' : 'text.primary'
+                    }
+                  }}
+                />
+              </ListItemButton>
             ))}
           </List>
         </Box>
-        <Box component="main" sx={{ flex: 1, py: 4, px: { xs: 2, md: 4 } }}>
-          <Container maxWidth="lg" sx={{ px: 0 }}>
+        <Box
+          component="main"
+          sx={{
+            flex: 1,
+            py: 4,
+            px: { xs: 2, md: 4 },
+            overflowY: 'auto',
+            height: 'calc(100vh - 64px)'
+          }}
+        >
+          <Container maxWidth={false} sx={{ px: 0 }}>
             <Outlet />
           </Container>
         </Box>

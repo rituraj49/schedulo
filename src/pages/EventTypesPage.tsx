@@ -11,6 +11,7 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  IconButton,
   Paper,
   Snackbar,
   Stack,
@@ -25,6 +26,7 @@ import ContentCopyIcon from '@mui/icons-material/ContentCopy'
 import AddCircleOutlineRoundedIcon from '@mui/icons-material/AddCircleOutlineRounded'
 import BoltIcon from '@mui/icons-material/Bolt'
 import AccessTimeOutlinedIcon from '@mui/icons-material/AccessTimeOutlined'
+import InsertLinkIcon from '@mui/icons-material/InsertLink';
 import {
   createEventTypesThunk,
   fetchEventTypesThunk,
@@ -141,7 +143,10 @@ export default function EventTypesPage() {
           <Box
             sx={{
               display: 'grid',
-              gridTemplateColumns: { xs: '1fr', lg: '2fr 1fr' },
+              gridTemplateColumns: {
+                xs: '1fr',
+                lg: 'minmax(0, 3fr) minmax(280px, 360px)',
+              },
               gap: 4,
               alignItems: 'start',
             }}
@@ -161,7 +166,7 @@ export default function EventTypesPage() {
                     Overview
                   </Typography>
                   <Typography variant="h4" sx={{ fontWeight: 700, letterSpacing: '-0.02em', textTransform: 'uppercase' }}>
-                    Events
+                    Event Types
                   </Typography>
                 </Box>
                 {/* <Box
@@ -207,8 +212,12 @@ export default function EventTypesPage() {
                     component="section"
                     sx={{
                       display: 'grid',
-                      gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0, 1fr))' },
-                      gap: 1,
+                      gridTemplateColumns: {
+                        xs: '1fr',
+                        md: 'repeat(2, minmax(0, 1fr))',
+                        lg: 'repeat(auto-fit, minmax(260px, 1fr))',
+                      },
+                      gap: 1.5,
                     }}
                   >
                     {items.map((et) => {
@@ -228,9 +237,9 @@ export default function EventTypesPage() {
                             boxShadow: '0 12px 40px rgba(25,28,29,0.06)',
                           }}
                         >
-                          <Box sx={{ position: 'absolute', top: 16, right: 16 }}>
+                          {/* <Box sx={{ position: 'absolute', top: 16, right: 16 }}>
                             <Box sx={{ width: 6, height: 6, bgcolor: '#7212ff' }} />
-                          </Box>
+                          </Box> */}
                           <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
                             <Avatar
                               sx={{
@@ -273,27 +282,35 @@ export default function EventTypesPage() {
                           >
                             <Typography variant="caption" sx={{
                               letterSpacing: 1, flex: '1 1 0%',
-                              wordBreak: 'break-word'
+                              wordBreak: 'break-all'
                             }}>
-                              ID: {et.id}
+                              ID: &nbsp;{et.id}
                             </Typography>
                             <Tooltip title={fullLink} arrow>
-                              <Button
+                              <IconButton
+                                size="small"
+                                // variant="text"
+                                onClick={() => handleCopyLink(fullLink)}
+                                sx={{ textTransform: 'uppercase', letterSpacing: 0.2 }}
+                              >
+                                <InsertLinkIcon fontSize="small" />
+                              </IconButton>
+                              {/* <Button
                                 size="small"
                                 variant="text"
                                 onClick={() => handleCopyLink(fullLink)}
-                                endIcon={<ContentCopyIcon fontSize="small" />}
+                                endIcon={<InsertLinkIcon fontSize="small" />}
                                 sx={{ textTransform: 'uppercase', letterSpacing: 0.2 }}
                               >
-                                Copy link
-                              </Button>
+
+                              </Button> */}
                             </Tooltip>
                           </Box>
                         </Paper>
                       )
                     })}
                     <Paper
-                      key="add-protocol"
+                      key="add-event-type"
                       onClick={scrollToForm}
                       sx={{
                         cursor: 'pointer',
@@ -450,7 +467,17 @@ export default function EventTypesPage() {
                 </Box>
               </Paper>
             </Box>
-            <Stack component="aside" spacing={3}>
+            <Stack
+              component="aside"
+              spacing={3}
+              sx={{
+                mr: 0,
+                width: '100%',
+                maxWidth: 360,
+                ml: { lg: 'auto' },
+                alignSelf: 'flex-start',
+              }}
+            >
               <Paper
                 sx={{
                   position: 'relative',

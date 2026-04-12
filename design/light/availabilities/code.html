@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LUMINOUS - Weekly Availability</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#7213ff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#23005b",
+                    "tertiary-fixed-dim": "#d1bcff",
+                    "secondary-fixed-dim": "#ffabf3",
+                    "on-secondary-fixed-variant": "#810081",
+                    "on-primary-fixed-variant": "#004f54",
+                    "on-primary-fixed": "#002022",
+                    "secondary": "#a900a9",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#e1d2ff",
+                    "surface-tint": "#006970",
+                    "on-surface": "#191c1d",
+                    "on-secondary-fixed": "#380038",
+                    "tertiary": "#7212ff",
+                    "surface-container-low": "#f3f4f5",
+                    "primary-container": "#00f0ff",
+                    "on-secondary-container": "#500050",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e1e3e4",
+                    "tertiary-fixed": "#e9ddff",
+                    "surface": "#f8f9fa",
+                    "on-surface-variant": "#3b494b",
+                    "primary-fixed": "#7df4ff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary-fixed": "#ffd7f5",
+                    "primary-fixed-dim": "#00dbe9",
+                    "inverse-primary": "#00dbe9",
+                    "surface-bright": "#f8f9fa",
+                    "on-tertiary-fixed-variant": "#5700c9",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#b9cacb",
+                    "outline": "#6a7a7b",
+                    "on-primary-container": "#006970",
+                    "surface-dim": "#d9dadb",
+                    "inverse-surface": "#2e3132",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "background": "#f8f9fa",
+                    "secondary-container": "#fe00fe",
+                    "on-background": "#191c1d",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary": "#006970",
+                    "surface-container": "#edeeef"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Space Grotesk"],
+                    "label": ["Space Grotesk"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Space Grotesk', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .neon-gradient {
+            background: linear-gradient(135deg, #006970 0%, #00f0ff 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-zinc-50 dark:bg-zinc-900 flex flex-col py-8 gap-4 shadow-none">
+<div class="px-8 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 neon-gradient rounded-sm"></div>
+<div>
+<div class="text-[10px] font-headline uppercase tracking-widest text-zinc-400">Protocol v1.0</div>
+<div class="font-bold text-on-surface tracking-tight">Technical Laboratory</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-4 text-zinc-400 dark:text-zinc-500 pl-4 py-3 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all font-headline uppercase tracking-widest text-[10px]" href="#">
+<span class="material-symbols-outlined">timeline</span>
+                Timeline
+            </a>
+<a class="flex items-center gap-4 text-cyan-600 dark:text-cyan-400 border-l-2 border-cyan-600 pl-4 py-3 bg-white/50 dark:bg-zinc-800/50 font-headline uppercase tracking-widest text-[10px] font-semibold" href="#">
+<span class="material-symbols-outlined">rocket_launch</span>
+                Fleet
+            </a>
+<a class="flex items-center gap-4 text-zinc-400 dark:text-zinc-500 pl-4 py-3 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all font-headline uppercase tracking-widest text-[10px]" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-4 text-zinc-400 dark:text-zinc-500 pl-4 py-3 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all font-headline uppercase tracking-widest text-[10px]" href="#">
+<span class="material-symbols-outlined">security</span>
+                Protocols
+            </a>
+<a class="flex items-center gap-4 text-zinc-400 dark:text-zinc-500 pl-4 py-3 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all font-headline uppercase tracking-widest text-[10px]" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                Archive
+            </a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full neon-gradient text-white py-3 font-headline uppercase tracking-widest text-[10px] font-bold rounded-sm shadow-lg shadow-cyan-500/20">
+                Deploy Fleet
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen bg-surface">
+<!-- Header -->
+<header class="w-full sticky top-0 z-50 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-xl border-b border-zinc-200/50 dark:border-zinc-800/50 shadow-[0_12px_40px_rgba(25,28,29,0.04)] px-8 py-4 flex justify-between items-center">
+<div class="flex items-center gap-4">
+<h1 class="text-xl font-bold tracking-tighter text-cyan-700 uppercase">LUMINOUS</h1>
+<div class="h-6 w-[1px] bg-outline-variant/30"></div>
+<div class="text-[10px] font-label uppercase tracking-[0.2em] text-on-surface-variant">System / Availability</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</div>
+<img alt="User" class="w-8 h-8 rounded-full border border-primary/20" data-alt="professional portrait of a woman in a clean studio setting with soft cyan ambient light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvgQgZvpZ8MS39OT4HqI7eUM2rR6V0hSQFPw21I_A7tIBxyP55fTWnpD956lGZpCoGRNLRvE2_7TzemmTRciFvmmKeaYqbexZJqlIT55fzMrcQIY9w69znufPZg31--uH4qxe_QTaV9Ts92DtxSyMNRAOLUve-Fa4YWMvSkxmNalHg5XuF_SaBMwQVCXr_aoNXUzqctagEiJUWBsMIAavHFE0iijK4PxXEKujdQvl8GDAw4DC2C5wM9l1g6I2DtKVtjV8bUKSVsqhZ"/>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-8 max-w-6xl mx-auto">
+<!-- Hero Section / Stats Bento -->
+<div class="grid grid-cols-12 gap-6 mb-12">
+<div class="col-span-8 flex flex-col justify-end pb-4">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-8 h-[2px] bg-primary"></div>
+<span class="text-primary font-bold text-xs tracking-widest uppercase">Temporal Config</span>
+</div>
+<h2 class="text-4xl font-bold tracking-tighter text-on-surface">Weekly Availability</h2>
+</div>
+<div class="col-span-4 grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0_12px_40px_rgba(25,28,29,0.04)] relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-1 bg-tertiary/10 text-[8px] font-bold text-tertiary uppercase">LIVE</div>
+<div class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest mb-1">Capacity</div>
+<div class="text-2xl font-bold text-on-surface tracking-tighter">42h <span class="text-xs font-normal text-outline">/WK</span></div>
+<div class="w-full h-1 bg-surface-container mt-4 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[65%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0_12px_40px_rgba(25,28,29,0.04)] relative overflow-hidden">
+<div class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest mb-1">Efficiency</div>
+<div class="text-2xl font-bold text-on-surface tracking-tighter">94%</div>
+<div class="mt-4 flex items-center gap-1 text-[10px] text-primary font-bold">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                            +2.4%
+                        </div>
+</div>
+</div>
+</div>
+<!-- Configuration Grid -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Left: Daily Toggles -->
+<div class="col-span-8 space-y-4">
+<!-- Day Row Template -->
+<div class="bg-surface-container-lowest rounded-lg p-1 group transition-all">
+<div class="flex items-center justify-between p-5">
+<div class="flex items-center gap-6 w-1/4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+<span class="font-bold text-on-surface tracking-tight uppercase text-sm">Monday</span>
+</div>
+<div class="flex-1 flex flex-wrap gap-3 items-center px-8 border-l border-outline-variant/20">
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-md group/time relative">
+<span class="text-xs font-medium text-on-surface-variant">09:00 AM — 05:00 PM</span>
+<button class="text-outline-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<button class="flex items-center gap-2 text-primary hover:text-primary-container transition-colors text-[10px] font-bold uppercase tracking-widest">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+                                    Add Slot
+                                </button>
+</div>
+</div>
+</div>
+<!-- Tuesday -->
+<div class="bg-surface-container-lowest rounded-lg p-1 group transition-all">
+<div class="flex items-center justify-between p-5">
+<div class="flex items-center gap-6 w-1/4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+<span class="font-bold text-on-surface tracking-tight uppercase text-sm">Tuesday</span>
+</div>
+<div class="flex-1 flex flex-wrap gap-3 items-center px-8 border-l border-outline-variant/20">
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-md">
+<span class="text-xs font-medium text-on-surface-variant">09:00 AM — 12:00 PM</span>
+<button class="text-outline-variant hover:text-error transition-colors"><span class="material-symbols-outlined text-[18px]">close</span></button>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-md">
+<span class="text-xs font-medium text-on-surface-variant">01:00 PM — 06:00 PM</span>
+<button class="text-outline-variant hover:text-error transition-colors"><span class="material-symbols-outlined text-[18px]">close</span></button>
+</div>
+<button class="flex items-center gap-2 text-primary hover:text-primary-container transition-colors text-[10px] font-bold uppercase tracking-widest">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+                                    Add Slot
+                                </button>
+</div>
+</div>
+</div>
+<!-- Wednesday -->
+<div class="bg-surface-container-low opacity-60 rounded-lg p-1">
+<div class="flex items-center justify-between p-5">
+<div class="flex items-center gap-6 w-1/4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+<span class="font-bold text-on-surface-variant tracking-tight uppercase text-sm">Wednesday</span>
+</div>
+<div class="flex-1 flex px-8 border-l border-outline-variant/20 italic text-xs text-outline font-medium">
+                                Unavailable for protocols
+                            </div>
+</div>
+</div>
+<!-- Thursday -->
+<div class="bg-surface-container-lowest rounded-lg p-1 group transition-all">
+<div class="flex items-center justify-between p-5">
+<div class="flex items-center gap-6 w-1/4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+<span class="font-bold text-on-surface tracking-tight uppercase text-sm">Thursday</span>
+</div>
+<div class="flex-1 flex flex-wrap gap-3 items-center px-8 border-l border-outline-variant/20">
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-md">
+<span class="text-xs font-medium text-on-surface-variant">10:00 AM — 04:00 PM</span>
+<button class="text-outline-variant hover:text-error transition-colors"><span class="material-symbols-outlined text-[18px]">close</span></button>
+</div>
+<button class="flex items-center gap-2 text-primary hover:text-primary-container transition-colors text-[10px] font-bold uppercase tracking-widest">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+                                    Add Slot
+                                </button>
+</div>
+</div>
+</div>
+<!-- Friday -->
+<div class="bg-surface-container-lowest rounded-lg p-1 group transition-all">
+<div class="flex items-center justify-between p-5">
+<div class="flex items-center gap-6 w-1/4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+<span class="font-bold text-on-surface tracking-tight uppercase text-sm">Friday</span>
+</div>
+<div class="flex-1 flex flex-wrap gap-3 items-center px-8 border-l border-outline-variant/20">
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-md">
+<span class="text-xs font-medium text-on-surface-variant">09:00 AM — 03:00 PM</span>
+<button class="text-outline-variant hover:text-error transition-colors"><span class="material-symbols-outlined text-[18px]">close</span></button>
+</div>
+<button class="flex items-center gap-2 text-primary hover:text-primary-container transition-colors text-[10px] font-bold uppercase tracking-widest">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+                                    Add Slot
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Settings & Context -->
+<div class="col-span-4 space-y-6">
+<!-- Weekend Mode Card -->
+<div class="bg-secondary-fixed p-8 rounded-lg relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-on-secondary-fixed-variant/10 rounded-full blur-2xl group-hover:scale-150 transition-transform"></div>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-on-secondary-fixed">nights_stay</span>
+<span class="text-[10px] font-label uppercase tracking-widest text-on-secondary-fixed font-bold">Protocol Extension</span>
+</div>
+<h3 class="text-xl font-bold text-on-secondary-fixed tracking-tight mb-2">Weekend Mode</h3>
+<p class="text-xs text-on-secondary-fixed-variant leading-relaxed mb-6">Enable limited availability during non-standard operational cycles for urgent technical consultation.</p>
+<button class="w-full bg-on-secondary-fixed text-secondary-fixed py-3 font-bold text-[10px] uppercase tracking-widest rounded-sm hover:opacity-90 transition-opacity">
+                            Enable Weekends
+                        </button>
+</div>
+<!-- Timezone & Sync -->
+<div class="bg-surface-container-lowest p-6 rounded-lg border border-outline-variant/10">
+<div class="text-[10px] font-label uppercase tracking-widest text-outline mb-6">Configuration Meta</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
+<span class="text-xs font-medium text-on-surface-variant">Time Zone</span>
+<span class="text-xs font-bold text-primary flex items-center gap-1">
+                                    UTC-08:00 (PST)
+                                    <span class="material-symbols-outlined text-[14px]">edit</span>
+</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
+<span class="text-xs font-medium text-on-surface-variant">Calendar Sync</span>
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[8px] font-bold uppercase rounded">Active</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-xs font-medium text-on-surface-variant">Lead Time</span>
+<span class="text-xs font-bold text-on-surface">4.0 Hours</span>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-outline-variant/10">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-10 h-10 rounded-sm bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container">share</span>
+</div>
+<div>
+<div class="text-xs font-bold text-on-surface">External Access</div>
+<div class="text-[10px] text-outline">luminous.io/tech-lab/avail</div>
+</div>
+</div>
+<button class="w-full py-2.5 border border-outline-variant/50 text-[10px] font-bold uppercase tracking-widest text-on-surface hover:bg-surface-container-low transition-colors rounded-sm">
+                                Copy Public URL
+                            </button>
+</div>
+</div>
+<!-- Helper Info -->
+<div class="flex items-start gap-3 p-4 bg-primary/5 rounded-lg">
+<span class="material-symbols-outlined text-primary text-[20px]">info</span>
+<p class="text-[11px] text-on-primary-fixed-variant leading-normal">
+                            System automatically prioritizes 'Technical Laboratory' fleet deployments. Availability conflicts are resolved through Protocol v1.0 hierarchy.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Global Actions -->
+<div class="mt-12 flex justify-end gap-4 pb-12">
+<button class="px-8 py-3 text-[10px] font-bold uppercase tracking-widest text-outline-variant hover:text-on-surface transition-colors">
+                    Discard Changes
+                </button>
+<button class="px-10 py-3 neon-gradient text-white font-bold text-[10px] uppercase tracking-widest rounded-sm shadow-xl shadow-primary/20">
+                    Synchronize Schedule
+                </button>
+</div>
+</div>
+</main>
+</body></html>

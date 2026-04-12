@@ -1,4 +1,4 @@
-import { Box, Button, CircularProgress, Stack, Typography } from '@mui/material'
+import { Box, Button, CircularProgress, Divider, Paper, Stack, Typography } from '@mui/material'
 import { useEffect, useMemo } from 'react'
 import type { DayOfWeek, Slot } from '../api/availabilities'
 import ApiErrorAlert from './ApiErrorAlert'
@@ -54,25 +54,33 @@ export default function AvailabilitySummary({ onEdit }: Props) {
   const hasAvailability = Object.values(grouped).some((slots) => slots?.length)
 
   return (
-    <Box
+    <Paper
+      elevation={0}
       sx={{
-        border: '1px solid',
-        borderColor: 'divider',
         borderRadius: 2,
-        bgcolor: 'background.paper',
-        p: 2,
+        border: '1px solid rgba(185,202,203,0.6)',
+        p: 2.5,
+        backgroundColor: 'rgba(255,255,255,0.9)',
       }}
     >
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
-        <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-          Availability
+        <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
+          Availability Summary
         </Typography>
         {onEdit && (
-          <Button size="small" variant="outlined" onClick={onEdit} disabled={status === 'loading'}>
-            Edit availability
+          <Button
+            size="small"
+            variant="text"
+            onClick={onEdit}
+            disabled={status === 'loading'}
+            sx={{ textTransform: 'uppercase', letterSpacing: 1 }}
+          >
+            Edit
           </Button>
         )}
       </Stack>
+
+      <Divider sx={{ mb: 2, borderColor: 'rgba(185,202,203,0.5)' }} />
 
       {status === 'failed' && <ApiErrorAlert error={error} />}
 
@@ -81,16 +89,16 @@ export default function AvailabilitySummary({ onEdit }: Props) {
           <CircularProgress size={20} />
         </Box>
       ) : hasAvailability ? (
-        <Stack spacing={1}>
+        <Stack spacing={1.25}>
           {DAYS.map((day) => {
             const slots = grouped[day]
             if (!slots?.length) return null
             return (
               <Stack key={day} spacing={0.25}>
-                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                <Typography variant="caption" sx={{ letterSpacing: 1.2, textTransform: 'uppercase', color: 'text.secondary' }}>
                   {DAY_LABEL[day]}
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>
                   {slots.map((slot) => `${slot.startTime} – ${slot.endTime}`).join(', ')}
                 </Typography>
               </Stack>
@@ -102,6 +110,6 @@ export default function AvailabilitySummary({ onEdit }: Props) {
           You haven’t shared your availability yet.
         </Typography>
       )}
-    </Box>
+    </Paper>
   )
 }

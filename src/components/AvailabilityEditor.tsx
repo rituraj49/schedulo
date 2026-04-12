@@ -1,11 +1,11 @@
 import AddIcon from '@mui/icons-material/Add'
+import BoltIcon from '@mui/icons-material/Bolt'
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
 import {
   Alert,
   Box,
   Button,
   CircularProgress,
-  Divider,
   IconButton,
   Snackbar,
   Stack,
@@ -14,7 +14,7 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material'
-import { useEffect, useState } from 'react'
+import { forwardRef, useEffect, useImperativeHandle, useState } from 'react'
 import type { DayOfWeek } from '../api/availabilities'
 import ApiErrorAlert from './ApiErrorAlert'
 import {
@@ -23,6 +23,7 @@ import {
   updateAvailabilitiesThunk,
 } from '../store/availabilitySlice'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
+import { data } from 'react-router-dom'
 
 const DAYS: DayOfWeek[] = [
   'MONDAY',
@@ -92,10 +93,17 @@ interface Props {
   description?: string
 }
 
-export default function AvailabilityEditor({
-  title = 'Weekly Availability',
-  description = 'Set the days and times you’re available for bookings. Times must be on 15-minute marks and each slot must be at least 15 minutes.',
-}: Props) {
+export interface AvailabilityEditorHandle {
+  setWeekendEnabled: (enabled: boolean) => void
+}
+
+const AvailabilityEditor = forwardRef<AvailabilityEditorHandle, Props>(function AvailabilityEditor(
+  {
+    title,
+    description = 'Set the days and times you’re available for bookings. Times must be on 15-minute marks and each slot must be at least 15 minutes.',
+  },
+  ref,
+) {
   const dispatch = useAppDispatch()
   const { items, status, saveStatus, error } = useAppSelector((s) => s.availability)
   const hostTimezone = useAppSelector((s) => s.auth.user?.hostProfile?.timezone ?? '')
@@ -194,9 +202,33 @@ export default function AvailabilityEditor({
     )
   }
 
+  const focusSlotBg = 'rgba(0,105,112,0.08)'
+
+  const setWeekendEnabled = (enabled: boolean) => {
+    setWeek((prev) => {
+      const next = { ...prev }
+      const weekendDays: DayOfWeek[] = ['SATURDAY', 'SUNDAY']
+      for (const day of weekendDays) {
+        next[day] = {
+          enabled,
+          slots: enabled
+            ? prev[day].slots.length
+              ? prev[day].slots
+              : [{ ...DEFAULT_SLOT }]
+            : prev[day].slots,
+        }
+      }
+      return next
+    })
+  }
+
+  useImperativeHandle(ref, () => ({
+    setWeekendEnabled,
+  }))
+
   return (
-    <Box sx={{ maxWidth: 680 }}>
-      <Typography variant="h5" sx={{ fontWeight: 600 }} gutterBottom>
+    <Box>
+      <Typography variant="h5" sx={{ fontWeight: 600, mb: 0.5 }}>
         {title}
       </Typography>
       <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
@@ -205,130 +237,158 @@ export default function AvailabilityEditor({
 
       {status === 'failed' && <ApiErrorAlert error={error} />}
 
-      <Stack
-        spacing={0}
-        divider={<Divider />}
-        sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2, overflow: 'hidden' }}
-      >
+      <Stack spacing={2}>
         {DAYS.map((day) => {
           const d = week[day]
           const dayErrors = validationErrors[day] ?? []
+          const rowBg = d.enabled ? 'background.paper' : 'action.hover'
           return (
             <Box
               key={day}
-              sx={{ px: 2, py: 1.5, bgcolor: d.enabled ? 'background.paper' : 'action.hover' }}
+              sx={{
+                borderRadius: 2,
+                p: { xs: 2, md: 2.5 },
+                bgcolor: rowBg,
+                border: d.enabled ? '1px solid rgba(0,0,0,0.08)' : '1px solid rgba(0,0,0,0.03)',
+                boxShadow: d.enabled ? '0 12px 24px rgba(25,28,29,0.04)' : 'none',
+              }}
             >
-              <Stack direction="row" alignItems="flex-start" spacing={1}>
-                <Stack direction="row" alignItems="center" sx={{ width: 140, flexShrink: 0, pt: 0.5 }}>
-                  <Switch checked={d.enabled} onChange={() => toggleDay(day)} size="small" />
-                  <Typography
-                    variant="body2"
-                    sx={{ fontWeight: 500, color: d.enabled ? 'text.primary' : 'text.disabled' }}
-                  >
-                    {DAY_LABEL[day]}
-                  </Typography>
-                </Stack>
+              <Stack
+                direction="row"
+                alignItems="center"
+                flexWrap="wrap"
+                spacing={2}
+                sx={{ borderBottom: '1px solid rgba(185,202,203,0.3)', pb: 1.5, mb: d.enabled ? 1.5 : 0 }}
+              >
+                <Switch checked={d.enabled} onChange={() => toggleDay(day)} size="medium" />
+                <Typography
+                  variant="body2"
+                  sx={{
+                    fontWeight: 600,
+                    letterSpacing: 1,
+                    textTransform: 'uppercase',
+                    color: d.enabled ? 'text.primary' : 'text.secondary',
+                  }}
+                >
+                  {DAY_LABEL[day]}
+                </Typography>
+              </Stack>
 
-                {d.enabled ? (
-                  <Stack spacing={1} flexGrow={1}>
+              {d.enabled ? (
+                <Stack spacing={1}>
+                  <Box
+                    sx={{
+                      // display: 'flex',
+                      // flexWrap: 'wrap',
+                      // alignItems: 'center',
+                      // gap: 1,
+                      // borderLeft: '3px solid',
+                      // borderColor: 'divider',
+                      // pl: 2,
+                      display: 'grid',
+                      gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0, 1fr))' },
+                      gap: 1,
+                    }}
+                  >
                     {d.slots.map((slot, idx) => (
-                      <Box key={idx}>
-                        <Stack direction="row" alignItems="center" spacing={1}>
-                          <TextField
-                            type="time"
-                            size="small"
-                            value={slot.startTime}
-                            onChange={(e) => updateSlotTime(day, idx, 'startTime', e.target.value)}
-                            inputProps={{ step: 900 }}
-                            error={!!dayErrors[idx]}
-                            sx={{ width: 130 }}
-                          />
-                          <Typography variant="body2" color="text.secondary">
-                            to
-                          </Typography>
-                          <TextField
-                            type="time"
-                            size="small"
-                            value={slot.endTime}
-                            onChange={(e) => updateSlotTime(day, idx, 'endTime', e.target.value)}
-                            inputProps={{ step: 900 }}
-                            error={!!dayErrors[idx]}
-                            sx={{ width: 130 }}
-                          />
-                          <Tooltip title="Remove slot">
-                            <span>
-                              <IconButton
-                                size="small"
-                                onClick={() => removeSlot(day, idx)}
-                                disabled={d.slots.length === 1}
-                              >
-                                <DeleteOutlineIcon fontSize="small" />
-                              </IconButton>
-                            </span>
-                          </Tooltip>
-                        </Stack>
-                        {dayErrors[idx] && (
-                          <Typography variant="caption" color="error" sx={{ pl: 0.5 }}>
-                            {dayErrors[idx]}
-                          </Typography>
-                        )}
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 1,
+                          // p: 1,
+                          borderRadius: 1,
+                          bgcolor: focusSlotBg,
+                        }}
+                      >
+                        <TextField
+                          type="time"
+                          size="small"
+                          value={slot.startTime}
+                          onChange={(e) => updateSlotTime(day, idx, 'startTime', e.target.value)}
+                          inputProps={{ step: 900 }}
+                          error={!!dayErrors[idx]}
+                          sx={{ width: 100 }}
+                          variant="standard"
+                        />
+                        <Typography variant="body2" color="text.secondary">
+                          —
+                        </Typography>
+                        <TextField
+                          type="time"
+                          size="small"
+                          value={slot.endTime}
+                          onChange={(e) => updateSlotTime(day, idx, 'endTime', e.target.value)}
+                          inputProps={{ step: 900 }}
+                          error={!!dayErrors[idx]}
+                          sx={{ width: 100 }}
+                          variant="standard"
+                        />
+                        <Tooltip title="Remove slot">
+                          <span>
+                            <IconButton
+                              size="small"
+                              onClick={() => removeSlot(day, idx)}
+                              disabled={d.slots.length === 1}
+                            >
+                              <DeleteOutlineIcon fontSize="small" />
+                            </IconButton>
+                          </span>
+                        </Tooltip>
                       </Box>
                     ))}
+                  </Box>
 
-                    <Box>
-                      <Button
-                        size="small"
-                        startIcon={<AddIcon />}
-                        onClick={() => addSlot(day)}
-                        sx={{ mt: 0.5 }}
-                      >
-                        Add slot
-                      </Button>
-                    </Box>
-                  </Stack>
-                ) : (
-                  <Typography variant="body2" sx={{ color: 'text.disabled', pt: 0.75 }}>
-                    Unavailable
-                  </Typography>
-                )}
-              </Stack>
+                  {d.slots.map((_, idx) => (
+                    dayErrors[idx] ? (
+                      <Typography key={`${day}-error-${idx}`} variant="caption" color="error" sx={{ pl: 2 }}>
+                        {dayErrors[idx]}
+                      </Typography>
+                    ) : null
+                  ))}
+
+                  <Button
+                    size="small"
+                    startIcon={<AddIcon />}
+                    onClick={() => addSlot(day)}
+                    sx={{ alignSelf: 'flex-start', textTransform: 'uppercase', letterSpacing: 1 }}
+                  >
+                    Add slot
+                  </Button>
+                </Stack>
+              ) : (
+                <Typography variant="body2" sx={{ color: 'text.disabled', pt: 0.5 }}>
+                  Unavailable for {day}
+                </Typography>
+              )}
             </Box>
           )
         })}
       </Stack>
 
-      <Box mt={3}>
+      <Box mt={3} sx={{ display: 'flex', justifyContent: 'flex-end' }}>
         <Button
           variant="contained"
           onClick={handleSave}
           disabled={saveStatus === 'loading' || hasError}
-          startIcon={saveStatus === 'loading' ? <CircularProgress size={16} color="inherit" /> : null}
+          startIcon={saveStatus === 'loading' ? <CircularProgress size={16} color="inherit" /> : <BoltIcon />}
+          sx={{
+            textTransform: 'uppercase',
+            letterSpacing: 0.5,
+            minWidth: 200,
+            backgroundImage: 'linear-gradient(135deg, #006970 0%, #00f0ff 100%)',
+            color: '#fff',
+            boxShadow: '0 12px 40px rgba(0, 105, 112, 0.25)',
+          }}
         >
-          {saveStatus === 'loading' ? 'Saving…' : 'Save Availability'}
+          {saveStatus === 'loading' ? 'Saving…' : 'Synchronize Schedule'}
         </Button>
       </Box>
-
-      <Snackbar
-        open={saveStatus === 'success'}
-        autoHideDuration={3000}
-        onClose={handleSnackbarClose}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      >
-        <Alert severity="success" onClose={handleSnackbarClose}>
-          Availability saved successfully.
-        </Alert>
-      </Snackbar>
-
-      <Snackbar
-        open={saveStatus === 'failed'}
-        autoHideDuration={4000}
-        onClose={handleSnackbarClose}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      >
-        <span>
-          <ApiErrorAlert error={error ?? 'Failed to save availability.'} />
-        </span>
-      </Snackbar>
     </Box>
   )
-}
+})
+
+AvailabilityEditor.displayName = 'AvailabilityEditor'
+
+export default AvailabilityEditor

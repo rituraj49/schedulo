@@ -1,18 +1,21 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
+import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded'
 import {
   Alert,
   Box,
   Button,
   CircularProgress,
-  List,
-  ListItem,
-  ListItemButton,
-  ListItemText,
+  Container,
+  Divider,
+  Grid,
+  Paper,
   Stack,
   TextField,
   Typography,
 } from '@mui/material'
+import { alpha, useTheme } from '@mui/material/styles'
 import ApiErrorAlert from '../components/ApiErrorAlert'
 import type { Slot } from '../api/slots'
 import { createBookingThunk, fetchSlotsThunk, resetBookingStatus } from '../store/bookingSlice'
@@ -25,10 +28,10 @@ const formatDateKey = (date: Date) =>
     date.getDate(),
   ).padStart(2, '0')}`
 
-const formatDateLabel = (key: string) => {
-  const date = new Date(`${key}T00:00:00`)
-  return date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
-}
+// const formatDateLabel = (key: string) => {
+//   const date = new Date(`${key}T00:00:00`)
+//   return date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
+// }
 
 const formatTimeLabel = (iso: string) =>
   new Date(iso).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })
@@ -108,6 +111,22 @@ export default function BookingPage() {
     !attendeeName.trim() ||
     !attendeeEmail.trim()
 
+  const theme = useTheme()
+  const isSlotsLoading = status === 'loading' && slots.length === 0
+
+  const formatWeekdayLabel = (key: string) =>
+    new Date(`${key}T00:00:00`).toLocaleDateString(undefined, { weekday: 'short' })
+  const formatMonthLabel = (key: string) =>
+    new Date(`${key}T00:00:00`).toLocaleDateString(undefined, { month: 'short' })
+  const formatDayNumber = (key: string) => new Date(`${key}T00:00:00`).getDate()
+  const getSlotPeriod = (slot: Slot) => {
+    const hour = new Date(slot.startTime).getHours()
+    if (hour < 12) return 'Morning'
+    if (hour < 17) return 'Afternoon'
+    if (hour < 20) return 'Evening'
+    return 'Night'
+  }
+
   const handleBookingSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setFormError('')
@@ -141,126 +160,295 @@ export default function BookingPage() {
   }
 
   return (
-    <Box sx={{ maxWidth: 680, mx: 'auto', py: 6 }}>
-      <Typography variant="h5" sx={{ fontWeight: 600, mb: 1 }}>
-        Book {eventSlug}
-      </Typography>
-      <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
-        Please pick an available slot to continue with your booking.
-      </Typography>
-
-      {sortedDates.length > 0 && (
-        <Stack direction="row" spacing={1} flexWrap="wrap" sx={{ mb: 3 }}>
-          {sortedDates.map((date) => (
-            <Button
-              key={date}
-              size="small"
-              variant={date === selectedDate ? 'contained' : 'outlined'}
-              onClick={() => {
-                setSelectedDate(date)
-                setSelectedSlot(null)
-              }}
-            >
-              {formatDateLabel(date)}
-            </Button>
-          ))}
-        </Stack>
-      )}
-
-      {status === 'loading' && slots.length === 0 ? (
-        <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
-          <CircularProgress />
+    <Box sx={{ py: { xs: 6, md: 8 }, minHeight: '100vh', backgroundColor: 'background.default' }}>
+      <Container maxWidth="lg">
+        <Box sx={{ mb: 6, textAlign: { xs: 'center', md: 'left' } }}>
+          <Stack direction="row" alignItems="center" justifyContent={{ xs: 'center', md: 'flex-start' }} spacing={1}>
+            <Box sx={{ width: 36, height: 2, backgroundColor: 'primary.main' }} />
+            <Typography variant="caption" sx={{ letterSpacing: 1.5, fontWeight: 700 }}>
+              Schedule Your Visit
+            </Typography>
+          </Stack>
+          <Typography variant="h3" sx={{ fontWeight: 700, mt: 2 }}>
+            Book your session
+          </Typography>
+          <Typography variant="body1" color="text.secondary" sx={{ mt: 1, maxWidth: 520, mx: { xs: 'auto', md: 0 } }}>
+            Pick a time that works for you. Select a date and time slot below to schedule a strategic planning meeting
+            with our expert team.
+          </Typography>
         </Box>
-      ) : null}
 
-      {status === 'failed' && <ApiErrorAlert error={error} />}
+        {status === 'failed' && <ApiErrorAlert error={error} />}
 
-      <List
-        sx={{
-          border: '1px solid',
-          borderColor: 'divider',
-          borderRadius: 2,
-          bgcolor: 'background.paper',
-        }}
-      >
-        {sortedDates.length === 0 ? (
-          <ListItem>
-            <ListItemText primary="No slots are available right now. Please check back later." />
-          </ListItem>
-        ) : slotsForDate.length === 0 ? (
-          <ListItem>
-            <ListItemText primary="No slots are available for this day." />
-          </ListItem>
-        ) : (
-          slotsForDate.map((slot) => {
-            const isCurrentSlotSelected =
-              selectedSlot?.startTime === slot.startTime &&
-              selectedSlot?.endTime === slot.endTime
+        <Box component="form" onSubmit={handleBookingSubmit} sx={{ display: 'flex', flexDirection: 'column' }}>
+          <Grid container spacing={4}>
+            <Grid sx={{ xs: 12, md: 7 }}>
+              <Stack spacing={3}>
+                <Paper
+                  elevation={0}
+                  sx={{
+                    border: '1px solid',
+                    borderColor: 'divider',
+                    borderRadius: 2,
+                    p: 3,
+                    position: 'relative',
+                    overflow: 'hidden',
+                  }}
+                >
+                  <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 2 }}>
+                    <CheckCircleRoundedIcon fontSize="small" color="primary" />
+                    <Typography variant="subtitle2" sx={{ letterSpacing: 0.8, textTransform: 'uppercase' }}>
+                      Tell us who you are
+                    </Typography>
+                  </Stack>
+                  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+                    <TextField
+                      label="Full Name"
+                      value={attendeeName}
+                      onChange={(e) => setAttendeeName(e.target.value)}
+                      required
+                      fullWidth
+                    />
+                    <TextField
+                      label="Email Address"
+                      type="email"
+                      value={attendeeEmail}
+                      onChange={(e) => setAttendeeEmail(e.target.value)}
+                      required
+                      fullWidth
+                    />
+                  </Stack>
+                </Paper>
 
-            return (
-              <ListItem
-                key={`${slot.startTime}-${slot.endTime}`}
-                divider
-              >
-                <ListItemButton selected={isCurrentSlotSelected}>
-                  <ListItemText
-                    primary={
-                      <Stack direction="row" alignItems="center" spacing={2}>
-                        <Typography variant="body1">
-                          {formatTimeLabel(slot.startTime)} – {formatTimeLabel(slot.endTime)}
-                        </Typography>
+                <Paper
+                  elevation={0}
+                  sx={{
+                    border: '1px solid',
+                    borderColor: 'divider',
+                    borderRadius: 2,
+                    p: 3,
+                  }}
+                >
+                  <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 3 }}>
+                    <Stack direction="row" alignItems="center" spacing={1}>
+                      <CheckCircleRoundedIcon fontSize="small" color="primary" />
+                      <Typography variant="subtitle2" sx={{ letterSpacing: 0.8, textTransform: 'uppercase' }}>
+                        Choose a date
+                      </Typography>
+                    </Stack>
+                    {selectedDate && (
+                      <Typography variant="caption" sx={{ letterSpacing: 1 }}>
+                        {formatMonthLabel(selectedDate)} • {new Date(`${selectedDate}T00:00:00`).getFullYear()}
+                      </Typography>
+                    )}
+                  </Stack>
+                  {sortedDates.length === 0 ? (
+                    <Typography variant="body2" color="text.secondary">
+                      No slots are available right now. Please check back later.
+                    </Typography>
+                  ) : (
+                    <Divider sx={{ mb: 2 }} />
+                  )}
+                  <Box
+                    sx={{
+                      display: 'grid',
+                      gridTemplateColumns: { xs: 'repeat(auto-fit, minmax(120px, 1fr))' },
+                      gap: 1.5,
+                      mt: 1,
+                    }}
+                  >
+                    {sortedDates.map((date) => {
+                      const slotCount = groupedSlots.get(date)?.length ?? 0
+                      const isActive = selectedDate === date
+                      return (
                         <Button
-                          size="small"
-                          variant={isCurrentSlotSelected ? 'contained' : 'outlined'}
-                          onClick={() => setSelectedSlot(slot)}
+                          key={date}
+                          onClick={() => {
+                            setSelectedDate(date)
+                            setSelectedSlot(null)
+                          }}
+                          variant={isActive ? 'contained' : 'outlined'}
+                          color={isActive ? 'primary' : 'inherit'}
+                          sx={{
+                            borderRadius: 2,
+                            minHeight: 110,
+                            p: 2,
+                            flexDirection: 'column',
+                            alignItems: 'flex-start',
+                            justifyContent: 'space-between',
+                            textAlign: 'left',
+                            borderColor: isActive ? 'primary.main' : 'divider',
+                          }}
+                          disableElevation
                         >
-                          {isCurrentSlotSelected ? 'Selected' : 'Select'}
+                          <Typography variant="caption" color={isActive ? 'primary.main' : 'text.secondary'}>
+                            {formatWeekdayLabel(date)}
+                          </Typography>
+                          <Typography variant="h5" sx={{ fontWeight: 700 }}>
+                            {formatDayNumber(date)}
+                          </Typography>
+                          <Typography variant="caption" sx={{ letterSpacing: 0.5 }}>
+                            {slotCount} slot{slotCount === 1 ? '' : 's'}
+                          </Typography>
                         </Button>
-                      </Stack>
+                      )
+                    })}
+                  </Box>
+                </Paper>
+              </Stack>
+            </Grid>
+            <Grid sx={{ xs: 12, md: 5 }}>
+              <Stack spacing={3}>
+                <Paper
+                  elevation={0}
+                  sx={{
+                    border: '1px solid',
+                    borderColor: 'divider',
+                    borderRadius: 2,
+                    p: 3,
+                  }}
+                >
+                  <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 2 }}>
+                    <CheckCircleRoundedIcon fontSize="small" color="primary" />
+                    <Typography variant="subtitle2" sx={{ letterSpacing: 0.8, textTransform: 'uppercase' }}>
+                      Available times
+                    </Typography>
+                  </Stack>
+                  <Divider sx={{ width: 96, borderColor: 'primary.main', borderWidth: 2, mb: 3 }} />
+                  {isSlotsLoading ? (
+                    <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
+                      <CircularProgress />
+                    </Box>
+                  ) : slotsForDate.length === 0 ? (
+                    <Typography variant="body2" color="text.secondary">
+                      {sortedDates.length === 0 ? 'No slots available yet.' : 'No slots available for this date.'}
+                    </Typography>
+                  ) : (
+                    <Stack spacing={2} sx={{ maxHeight: 350, overflowY: 'auto', pr: 0.5 }}>
+                      {slotsForDate.map((slot) => {
+                        const slotSelected =
+                          selectedSlot?.startTime === slot.startTime &&
+                          selectedSlot?.endTime === slot.endTime
+                        return (
+                          <Box
+                            key={`${slot.startTime}-${slot.endTime}`}
+                            sx={{
+                              border: '1px solid',
+                              borderColor: slotSelected ? 'primary.main' : 'divider',
+                              borderRadius: 2,
+                              p: 2,
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              backgroundColor: slotSelected
+                                ? alpha(theme.palette.primary.main, 0.08)
+                                : theme.palette.background.paper,
+                            }}
+                          >
+                            <Box>
+                              <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                                {formatTimeLabel(slot.startTime)} – {formatTimeLabel(slot.endTime)}
+                              </Typography>
+                              <Typography variant="caption" color={slotSelected ? 'primary.main' : 'text.secondary'}>
+                                {getSlotPeriod(slot)}
+                              </Typography>
+                            </Box>
+                            <Button
+                              variant={slotSelected ? 'contained' : 'outlined'}
+                              color={slotSelected ? 'primary' : 'inherit'}
+                              sx={{ textTransform: 'uppercase', letterSpacing: 1, fontSize: 11 }}
+                              onClick={() => setSelectedSlot(slot)}
+                            >
+                              {slotSelected ? (
+                                <Stack direction="row" alignItems="center" spacing={0.5}>
+                                  <CheckCircleRoundedIcon fontSize="small" />
+                                  <span>Selected</span>
+                                </Stack>
+                              ) : (
+                                'Select'
+                              )}
+                            </Button>
+                          </Box>
+                        )
+                      })}
+                    </Stack>
+                  )}
+                </Paper>
+                <Paper
+                  elevation={0}
+                  sx={{
+                    border: '1px solid',
+                    borderColor: 'divider',
+                    borderRadius: 2,
+                    p: 3,
+                  }}
+                >
+                  <Stack direction="row" alignItems="center" justifyContent="space-between">
+                    <Typography variant="caption" sx={{ letterSpacing: 1, textTransform: 'uppercase' }}>
+                      Duration
+                    </Typography>
+                    <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                      30 Minutes
+                    </Typography>
+                  </Stack>
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    fullWidth
+                    sx={{ mt: 3, py: 1.75 }}
+                    disabled={bookingButtonDisabled}
+                    startIcon={
+                      createBookingStatus === 'loading' ? <CircularProgress size={16} color="inherit" /> : null
                     }
-                  />
-                </ListItemButton>
-              </ListItem>
-            )
-          })
+                    endIcon={<ArrowForwardIcon />}
+                  >
+                    {createBookingStatus === 'loading' ? 'Booking…' : 'Confirm Appointment'}
+                  </Button>
+                  <Typography variant="caption" color="text.secondary" sx={{ mt: 2, display: 'block', textAlign: 'center' }}>
+                    A confirmation will be sent to your email address.
+                  </Typography>
+                </Paper>
+              </Stack>
+            </Grid>
+          </Grid>
+        </Box>
+
+        {(formError || createBookingStatus === 'failed') && (
+          <Stack spacing={2} sx={{ mt: 3 }}>
+            {formError && <Alert severity="error">{formError}</Alert>}
+            {createBookingStatus === 'failed' && <ApiErrorAlert error={createBookingError} />}
+          </Stack>
         )}
-      </List>
 
-      <Box component="form" onSubmit={handleBookingSubmit} sx={{ mt: 4 }}>
-        <Stack spacing={2}>
-          <TextField
-            label="Full Name"
-            value={attendeeName}
-            onChange={(e) => setAttendeeName(e.target.value)}
-            required
-          />
-          <TextField
-            label="Email"
-            type="email"
-            value={attendeeEmail}
-            onChange={(e) => setAttendeeEmail(e.target.value)}
-            required
-          />
-          <Button
-            type="submit"
-            variant="contained"
-            disabled={bookingButtonDisabled}
-            startIcon={
-              createBookingStatus === 'loading' ? <CircularProgress size={16} color="inherit" /> : null
-            }
-          >
-            {createBookingStatus === 'loading' ? 'Booking…' : 'Confirm booking'}
-          </Button>
-        </Stack>
-      </Box>
-
-      {formError && (
-        <Alert severity="error" sx={{ mt: 2 }}>
-          {formError}
-        </Alert>
-      )}
-      {createBookingStatus === 'failed' && <ApiErrorAlert error={createBookingError} />}
-
+        <Box sx={{ mt: 10, mb: 4 }}>
+          <Divider sx={{ width: 96, borderColor: 'primary.main', borderWidth: 2, mb: 3 }} />
+          <Grid container spacing={3}>
+            {[
+              {
+                title: 'Seamless Booking',
+                description: 'Our advanced scheduling system ensures immediate confirmation for all your sessions.',
+              },
+              {
+                title: 'Personalized Experience',
+                description: 'We prepare specifically for your needs as soon as you book your appointment.',
+              },
+              {
+                title: 'Easy Rescheduling',
+                description: 'Need to change your time? Our support team is available 24/7 to help adjust your plans.',
+              },
+            ].map((item) => (
+              <Grid key={item.title} sx={{ xs: 12, md: 4 }}>
+                <Typography variant="caption" color="primary" sx={{ letterSpacing: 1.5, fontWeight: 700 }}>
+                  {item.title.toUpperCase()}
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                  {item.description}
+                </Typography>
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
+      </Container>
     </Box>
   )
 }

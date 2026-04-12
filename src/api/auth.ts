@@ -16,6 +16,7 @@ export interface HostProfile {
   id: string
   authUserId: string
   timezone: string
+  name: string
   username: string
 }
 
@@ -32,6 +33,10 @@ export interface AuthResponse extends AuthUser {
   tokenType: string
 }
 
+export interface HostProfileRequestDto {
+  timezone: string;
+}
+
 export const register = (payload: RegisterPayload) =>
   axiosClient.post<{ data: AuthResponse }>('/api/auth/register', payload)
 
@@ -40,3 +45,6 @@ export const login = (payload: LoginPayload) =>
 
 export const getMe = () =>
   axiosClient.get<{ data: AuthUser }>('/api/auth/me')
+
+export const updateHostUser = (payload: HostProfileRequestDto) =>
+  axiosClient.patch<{ data: HostProfile }>('/api/host-user/update', payload)

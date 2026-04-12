@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import * as authApi from '../api/auth'
-import type { AuthUser, LoginPayload, RegisterPayload } from '../api/auth'
+import type { AuthUser, HostProfileRequestDto, LoginPayload, RegisterPayload } from '../api/auth'
 import { extractApiError } from '../api/apiError'
 
 interface AuthState {
@@ -55,6 +55,18 @@ export const fetchMeThunk = createAsyncThunk(
   }
 )
 
+export const updateTimezoneThunk = createAsyncThunk(
+  'auth/updateTimezone',
+  async (payload: HostProfileRequestDto, { rejectWithValue }) => {
+    try {
+      const { data } = await authApi.updateHostUser(payload)
+      return data.data
+    } catch (err: unknown) {
+      return rejectWithValue(extractApiError(err, 'Unable to update timezone'))
+    }
+  },
+)
+
 const authSlice = createSlice({
   name: 'auth',
   initialState,
@@ -99,19 +111,28 @@ const authSlice = createSlice({
         localStorage.setItem('user', JSON.stringify(user))
       })
       .addCase(registerThunk.rejected, rejectedHandler)
-      .addCase(fetchMeThunk.pending, pendingHandler)
-      .addCase(fetchMeThunk.fulfilled, (state, { payload }) => {
-        state.status = 'idle'
-        state.user = payload
-        localStorage.setItem('user', JSON.stringify(payload))
-      })
-      .addCase(fetchMeThunk.rejected, (state) => {
-        state.status = 'idle'
-        state.token = null
-        state.user = null
-        localStorage.removeItem('token')
-        localStorage.removeItem('user')
-      })
+        .addCase(fetchMeThunk.pending, pendingHandler)
+        .addCase(fetchMeThunk.fulfilled, (state, { payload }) => {
+          state.status = 'idle'
+          state.user = payload
+          localStorage.setItem('user', JSON.stringify(payload))
+        })
+        .addCase(fetchMeThunk.rejected, (state) => {
+          state.status = 'idle'
+          state.token = null
+          state.user = null
+          localStorage.removeItem('token')
+          localStorage.removeItem('user')
+        })
+        .addCase(updateTimezoneThunk.pending, pendingHandler)
+        .addCase(updateTimezoneThunk.fulfilled, (state, { payload }) => {
+          state.status = 'idle'
+          if (state.user) {
+            state.user = { ...state.user, hostProfile: payload }
+            localStorage.setItem('user', JSON.stringify(state.user))
+          }
+        })
+        .addCase(updateTimezoneThunk.rejected, rejectedHandler)
   },
 })
 
