@@ -292,9 +292,10 @@ const AvailabilityEditor = forwardRef<AvailabilityEditorHandle, Props>(function 
                         key={idx}
                         sx={{
                           display: 'flex',
-                          alignItems: 'center',
+                          alignItems: { xs: 'stretch', sm: 'center' },
+                          flexWrap: { xs: 'wrap', sm: 'nowrap' },
                           gap: 1,
-                          // p: 1,
+                          p: 1,
                           borderRadius: 1,
                           bgcolor: focusSlotBg,
                         }}
@@ -306,10 +307,14 @@ const AvailabilityEditor = forwardRef<AvailabilityEditorHandle, Props>(function 
                           onChange={(e) => updateSlotTime(day, idx, 'startTime', e.target.value)}
                           inputProps={{ step: 900 }}
                           error={!!dayErrors[idx]}
-                          sx={{ width: 100 }}
+                          sx={{ width: { xs: 'calc(50% - 20px)', sm: 100 }, minWidth: 0 }}
                           variant="standard"
                         />
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography
+                          variant="body2"
+                          color="text.secondary"
+                          sx={{ alignSelf: 'center', display: { xs: 'none', sm: 'block' } }}
+                        >
                           —
                         </Typography>
                         <TextField
@@ -319,7 +324,7 @@ const AvailabilityEditor = forwardRef<AvailabilityEditorHandle, Props>(function 
                           onChange={(e) => updateSlotTime(day, idx, 'endTime', e.target.value)}
                           inputProps={{ step: 900 }}
                           error={!!dayErrors[idx]}
-                          sx={{ width: 100 }}
+                          sx={{ width: { xs: 'calc(50% - 20px)', sm: 100 }, minWidth: 0 }}
                           variant="standard"
                         />
                         <Tooltip title="Remove slot">
@@ -328,6 +333,7 @@ const AvailabilityEditor = forwardRef<AvailabilityEditorHandle, Props>(function 
                               size="small"
                               onClick={() => removeSlot(day, idx)}
                               disabled={d.slots.length === 1}
+                              sx={{ ml: { xs: 'auto', sm: 0 }, alignSelf: 'center' }}
                             >
                               <DeleteOutlineIcon fontSize="small" />
                             </IconButton>
@@ -364,7 +370,7 @@ const AvailabilityEditor = forwardRef<AvailabilityEditorHandle, Props>(function 
         })}
       </Stack>
 
-      <Box mt={3} sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+      <Box mt={3} sx={{ display: 'flex', justifyContent: { xs: 'stretch', sm: 'flex-end' } }}>
         <Button
           variant="contained"
           onClick={handleSave}
@@ -373,7 +379,8 @@ const AvailabilityEditor = forwardRef<AvailabilityEditorHandle, Props>(function 
           sx={{
             textTransform: 'uppercase',
             letterSpacing: 0.5,
-            minWidth: 200,
+            minWidth: { sm: 200 },
+            width: { xs: '100%', sm: 'auto' },
             backgroundImage: 'linear-gradient(135deg, #006970 0%, #00f0ff 100%)',
             color: '#fff',
             boxShadow: '0 12px 40px rgba(0, 105, 112, 0.25)',

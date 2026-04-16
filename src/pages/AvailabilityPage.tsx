@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
-import Container from '@mui/material/Container'
 import IconButton from '@mui/material/IconButton'
 import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
@@ -9,6 +8,7 @@ import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import AvailabilityEditor from '../components/AvailabilityEditor'
+import DashboardContentLayout from '../components/DashboardContentLayout'
 import type { AvailabilityEditorHandle } from '../components/AvailabilityEditor'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { updateTimezoneThunk } from '../store/authSlice'
@@ -77,30 +77,22 @@ export default function AvailabilityPage() {
     : `${capacityHours.toFixed(1)}h`
 
   return (
-    <Box component="main" sx={{ height: '100vh', backgroundColor: '#f8f9fa', py: { xs: 3, md: 4 } }}>
-      <Container maxWidth="lg">
+    <DashboardContentLayout title="Availability Management" sx={{ py: { xs: 3, md: 4 } }}>
         <Stack
           direction={{ xs: 'column', md: 'row' }}
-          alignItems="flex-end"
+          alignItems={{ xs: 'stretch', md: 'flex-end' }}
           justifyContent="space-between"
           spacing={2}
           sx={{ mb: { xs: 3, md: 4 } }}
         >
-          <Box sx={{ borderLeft: '2px solid', borderColor: 'primary.main', pl: 3 }}>
-            <Typography variant="caption" sx={{ letterSpacing: 1.5, color: 'text.secondary' }}>
-              Overview
-            </Typography>
-            <Typography variant="h4" sx={{ fontWeight: 700, letterSpacing: '-0.02em', textTransform: 'uppercase' }}>
-              Availability Management
-            </Typography>
-          </Box>
-          <Stack direction="row" spacing={2}>
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ width: '100%' }}>
             <Paper
               sx={{
                 p: 2.5,
                 borderRadius: 2,
-                minWidth: 150,
+                minWidth: { sm: 150 },
                 boxShadow: '0 12px 40px rgba(25,28,29,0.05)',
+                flex: 1,
               }}
             >
               <Typography variant="caption" sx={{ letterSpacing: 1.5, color: 'text.secondary' }}>
@@ -138,8 +130,9 @@ export default function AvailabilityPage() {
               sx={{
                 p: 2.5,
                 borderRadius: 2,
-                minWidth: 150,
+                minWidth: { sm: 150 },
                 boxShadow: '0 12px 40px rgba(25,28,29,0.05)',
+                flex: 1,
               }}
             >
               <Typography variant="caption" sx={{ letterSpacing: 1.5, color: 'text.secondary' }}>
@@ -325,7 +318,6 @@ export default function AvailabilityPage() {
             </MenuItem>
           ))}
         </Menu>
-      </Container>
-    </Box>
+    </DashboardContentLayout>
   )
 }

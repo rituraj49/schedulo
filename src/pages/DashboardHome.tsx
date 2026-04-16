@@ -1,5 +1,6 @@
-import { Box, Button, Card, CardContent, Stack, Typography } from '@mui/material'
+import { Button, Card, CardContent, Stack, Typography } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
+import DashboardContentLayout from '../components/DashboardContentLayout'
 import { useAppSelector } from '../store/hooks'
 
 export default function DashboardHome() {
@@ -7,13 +8,11 @@ export default function DashboardHome() {
   const user = useAppSelector((s) => s.auth.user)
 
   return (
-    <Box>
-      <Typography variant="h5" sx={{ fontWeight: 600 }} gutterBottom>
-        Welcome back, {user?.name}
-      </Typography>
-      <Typography variant="body2" sx={{ color: 'text.secondary', mb: 4 }}>
-        Manage your availability, event types, and bookings below.
-      </Typography>
+    <DashboardContentLayout
+      title={`Welcome back, ${user?.name ?? 'there'}`}
+      description="Manage your availability, event types, and bookings below."
+      maxWidth="xl"
+    >
 
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
         {[
@@ -36,6 +35,6 @@ export default function DashboardHome() {
           </Card>
         ))}
       </Stack>
-    </Box>
+    </DashboardContentLayout>
   )
 }

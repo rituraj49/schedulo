@@ -5,7 +5,6 @@ import {
   Box,
   Button,
   CircularProgress,
-  Container,
   Grid,
   Paper,
   Snackbar,
@@ -13,6 +12,7 @@ import {
   Typography,
 } from '@mui/material'
 import ApiErrorAlert from '../components/ApiErrorAlert'
+import DashboardContentLayout from '../components/DashboardContentLayout'
 import { fetchBookingsForHostThunk } from '../store/bookingSlice'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 
@@ -57,32 +57,11 @@ export default function HostBookingsPage() {
   }
 
   return (
-    <Box component="main" sx={{ py: { xs: 6, md: 8 }, minHeight: '100vh', backgroundColor: 'background.default' }}>
-      <Container maxWidth="lg">
-        <Box sx={{ mb: 6 }}>
-          {/* <Stack direction="row" alignItems="center" spacing={1}>
-            <Box sx={{ width: 36, height: 2, backgroundColor: 'primary.main' }} />
-            <Typography variant="caption" sx={{ letterSpacing: 1.5, fontWeight: 700 }}>
-              Host Dashboard
-            </Typography>
-          </Stack>
-          <Typography variant="h3" sx={{ fontWeight: 700, mt: 2 }}>
-            Current bookings
-          </Typography> */}
-          <Box sx={{ borderLeft: '2px solid', borderColor: 'primary.main', pl: 3 }}>
-            <Typography variant="caption" sx={{ letterSpacing: 1.5, color: 'text.secondary' }}>
-              Overview
-            </Typography>
-            <Typography variant="h4" sx={{ fontWeight: 700, letterSpacing: '-0.02em', textTransform: 'uppercase' }}>
-              Host Bookings
-            </Typography>
-          </Box>
-          <Typography variant="body1" color="text.secondary" sx={{ mt: 1, maxWidth: 520 }}>
-            Review all of your upcoming and past bookings with quick access to meeting information so you can reach out
-            when needed.
-          </Typography>
-        </Box>
-
+    <DashboardContentLayout
+      title="Host Bookings"
+      description="Review all of your upcoming and past bookings with quick access to meeting information so you can reach out when needed."
+      sx={{ backgroundColor: 'background.default', py: { xs: 6, md: 8 } }}
+    >
         {hostBookingsStatus === 'failed' && <ApiErrorAlert error={hostBookingsError} />}
 
         {hostBookingsStatus === 'loading' && hostBookings.length === 0 && (
@@ -156,7 +135,12 @@ export default function HostBookingsPage() {
                       Reference {booking.referenceId}
                     </Typography>
                   </Stack>
-                  <Stack direction="row" alignItems="center" spacing={1} sx={{ mt: 3 }}>
+                  <Stack
+                    direction={{ xs: 'column', sm: 'row' }}
+                    alignItems={{ xs: 'stretch', sm: 'center' }}
+                    spacing={1}
+                    sx={{ mt: 3 }}
+                  >
                     <Button
                       size="small"
                       variant="contained"
@@ -176,6 +160,7 @@ export default function HostBookingsPage() {
                       variant="text"
                       onClick={() => handleCopyLink(booking.meetingLink)}
                       sx={{
+                        width: { xs: '100%', sm: 'auto' },
                         textTransform: 'uppercase',
                         letterSpacing: 0.8,
                         color: 'text.secondary',
@@ -195,7 +180,6 @@ export default function HostBookingsPage() {
             You haven’t had any bookings yet. Once customers start booking, their details will show up here.
           </Typography>
         )}
-      </Container>
 
       <Snackbar
         open={Boolean(copyMessage)}
@@ -207,6 +191,6 @@ export default function HostBookingsPage() {
           {copyMessage}
         </Alert>
       </Snackbar>
-    </Box>
+    </DashboardContentLayout>
   )
 }
